@@ -1,0 +1,15 @@
+{
+  "source": "https://raw.githubusercontent.com/julianazanelatto/power_bi_analyst/b010c1874a183a0fb4b831e76dc68b9b872becec/dataset/Financial%20Sample.xlsx",
+  "source_commit": "b010c1874a183a0fb4b831e76dc68b9b872becec",
+  "source_sha256": "c3f17156ab7c192571ecfc742e88c16a4b7243a4d4b4a420fcb68dec44e10196",
+  "rows": 700,
+  "date_min": "2013-09-01T00:00:00",
+  "date_max": "2014-12-01T00:00:00",
+  "totals": {
+    "Sales": 118726350.26,
+    "Profit": 16893702.26,
+    "Units Sold": 1125806.0,
+    "Profit Margin": 0.14229109395685385
+  },
+  "note": "Totais calculados da planilha de origem; não são resultados de execução do Power BI."
+}

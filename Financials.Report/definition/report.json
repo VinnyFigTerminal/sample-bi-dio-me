@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/2.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY22SU09",
+      "reportVersionAtImport": "5.37",
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "executive.json",
+      "reportVersionAtImport": "5.37",
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "executive.json",
+          "path": "executive.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "vendas.svg",
+          "path": "vendas.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucro.svg",
+          "path": "lucro.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ]
+}

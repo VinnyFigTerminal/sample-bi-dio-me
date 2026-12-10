@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "vendas_segmento_barras"
+    },
+    {
+      "name": "vendas_segmento_rosca"
+    },
+    {
+      "name": "vendas_pais_barras"
+    },
+    {
+      "name": "vendas_pais_treemap"
+    },
+    {
+      "name": "lucratividade_segmento_barras"
+    },
+    {
+      "name": "lucratividade_segmento_tabela"
+    }
+  ]
+}

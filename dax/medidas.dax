@@ -1,0 +1,15 @@
+Vendas Totais = SUM(financials[Sales])
+
+Lucro Total = SUM(financials[Profit])
+
+Unidades Vendidas = SUM(financials[Units Sold])
+
+Margem de Lucro = DIVIDE([Lucro Total], [Vendas Totais])
+
+Descontos Totais = SUM(financials[Discounts])
+
+Custo Total = SUM(financials[COGS])
+
+Vendas Brutas = SUM(financials[Gross Sales])
+
+Taxa de Desconto = DIVIDE([Descontos Totais], [Vendas Brutas])

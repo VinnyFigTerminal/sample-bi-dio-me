@@ -1,0 +1,221 @@
+{
+  "name": "Financials",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "pt-BR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "financials",
+        "columns": [
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none",
+            "dataCategory": "Country"
+          },
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "Product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount Band",
+            "dataType": "string",
+            "sourceColumn": "Discount Band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Units Sold",
+            "dataType": "double",
+            "sourceColumn": "Units Sold",
+            "summarizeBy": "sum",
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Manufacturing Price",
+            "dataType": "double",
+            "sourceColumn": "Manufacturing Price",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Sale Price",
+            "dataType": "double",
+            "sourceColumn": "Sale Price",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Gross Sales",
+            "dataType": "double",
+            "sourceColumn": "Gross Sales",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Discounts",
+            "dataType": "double",
+            "sourceColumn": "Discounts",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Sales",
+            "dataType": "double",
+            "sourceColumn": "Sales",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "COGS",
+            "dataType": "double",
+            "sourceColumn": "COGS",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Profit",
+            "dataType": "double",
+            "sourceColumn": "Profit",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "Month Number",
+            "dataType": "int64",
+            "sourceColumn": "Month Number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Name",
+            "dataType": "string",
+            "sourceColumn": "Month Name",
+            "summarizeBy": "none",
+            "sortByColumn": "Month Number"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AnoMes",
+            "dataType": "string",
+            "sourceColumn": "AnoMes",
+            "summarizeBy": "none",
+            "sortByColumn": "AnoMesOrdem"
+          },
+          {
+            "name": "AnoMesOrdem",
+            "dataType": "int64",
+            "sourceColumn": "AnoMesOrdem",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Vendas Totais",
+            "expression": "SUM(financials[Sales])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Lucro Total",
+            "expression": "SUM(financials[Profit])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Unidades Vendidas",
+            "expression": "SUM(financials[Units Sold])",
+            "formatString": "#,0.##",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Margem de Lucro",
+            "expression": "DIVIDE([Lucro Total], [Vendas Totais])",
+            "formatString": "0.00%",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Descontos Totais",
+            "expression": "SUM(financials[Discounts])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Custo Total",
+            "expression": "SUM(financials[COGS])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Vendas Brutas",
+            "expression": "SUM(financials[Gross Sales])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Taxa de Desconto",
+            "expression": "DIVIDE([Descontos Totais], [Vendas Brutas])",
+            "formatString": "0.00%",
+            "displayFolder": "Indicadores"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "financials",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Excel.Workbook(Web.Contents(\"https://raw.githubusercontent.com/julianazanelatto/power_bi_analyst/b010c1874a183a0fb4b831e76dc68b9b872becec/dataset/Financial%20Sample.xlsx\"), null, true),",
+                "    Tabela = Fonte{[Item=\"financials\", Kind=\"Table\"]}[Data],",
+                "    NomesLimpos = Table.TransformColumnNames(Tabela, Text.Trim),",
+                "    Tipos = Table.TransformColumnTypes(NomesLimpos, {",
+                "        {\"Segment\", type text}, {\"Country\", type text}, {\"Product\", type text},",
+                "        {\"Discount Band\", type text}, {\"Units Sold\", type number},",
+                "        {\"Manufacturing Price\", type number}, {\"Sale Price\", type number},",
+                "        {\"Gross Sales\", type number}, {\"Discounts\", type number},",
+                "        {\"Sales\", type number}, {\"COGS\", type number}, {\"Profit\", type number},",
+                "        {\"Date\", type date}, {\"Month Number\", Int64.Type},",
+                "        {\"Month Name\", type text}, {\"Year\", Int64.Type}",
+                "    }),",
+                "    AnoMes = Table.AddColumn(Tipos, \"AnoMes\", each Date.ToText([Date], \"yyyy-MM\"), type text),",
+                "    Ordem = Table.AddColumn(AnoMes, \"AnoMesOrdem\", each Date.Year([Date])*100 + Date.Month([Date]), Int64.Type)",
+                "in",
+                "    Ordem"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"financials\"]"
+      }
+    ]
+  }
+}

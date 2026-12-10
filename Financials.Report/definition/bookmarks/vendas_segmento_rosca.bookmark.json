@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "name": "vendas_segmento_rosca",
+  "displayName": "vendas — Rosca",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "segmento_barras",
+      "segmento_rosca"
+    ],
+    "suppressData": true,
+    "suppressDisplay": false,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "vendas",
+    "sections": {
+      "vendas": {
+        "visualContainers": {
+          "segmento_barras": {
+            "singleVisual": {
+              "visualType": "clusteredBarChart",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "segmento_rosca": {
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}
